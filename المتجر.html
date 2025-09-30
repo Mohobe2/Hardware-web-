@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store</title>
+    <style>
+       body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #000000;
+        }
+
+        .header-with-logo {
+            display: flex;
+            align-items: center;
+            padding: 7px;
+            background-color: #434953;
+            color: rgb(26, 24, 24);
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50px;
+        }
+
+        .image img {
+            display: block;
+            border-radius: 50%;
+            overflow: hidden;
+            width: 90px;
+            height: 90px;
+        }
+
+        ul.horizontal-list {
+            list-style-type: none;
+            margin: 20px;
+            padding: 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        ul.horizontal-list li {
+            display: inline-block;
+        }
+
+        ul.horizontal-list li a {
+            text-decoration: none;
+            color: rgb(13, 8, 8);
+            padding: 5px 10px;
+            border: 1px solid;
+            border-radius: 10px;
+        }
+
+        ul.horizontal-list li a:hover {
+            background-color: #B9CDCD;
+        }
+
+        .cart-icon {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-icon img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: red;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        a:hover {
+            background-color: #B9CDCD;
+        }
+
+        .categories {
+            margin: 10;
+            padding: 0;
+            text-align: center; 
+        }
+
+        .categories a {
+            text-decoration: none;
+            color: rgb(13, 12, 12); 
+            padding: 5px 10px; 
+            border: 1px solid ; 
+            border-radius: 10px; 
+        }
+
+        .categories a:hover {
+            background-color: #4682B4;
+        }
+
+        .products-container {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 40px;
+            width: 300px;
+            height: auto;
+            border: 1px solid #333;
+            background: #3b414d;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .product .desc {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size:18px;
+        }
+
+        .product .desc div {
+            font-weight: 800;
+        }
+
+        .product .desc div.productName {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6600;
+        }
+
+        .product button {
+            padding: 10px 40px;
+            border:none;
+            outline: none;
+            border-radius: 8px;
+            background: #4682B4;
+            cursor: pointer;
+            color:#fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3b414d;
+            color: white;
+        }
+
+        footer a {
+            color: #f9f9f9;
+            text-decoration: none;
+        }
+
+        .confirmation-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .confirmation-button:hover {
+            background-color: #e55d00;
+        }
+    </style>
+</head>
+<header class="header-with-logo">
+    <img src="img/Ulg-logo.jpeg" alt="ULG Logo" class="header-logo">
+    <h1>Shop</h1>
+</header>
+
+<ul class="horizontal-list">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="#" onclick="showProducts('Motherboards')">Motherboards</a></li>
+    <li><a href="#" onclick="showProducts('Processors')">Processors</a></li>
+    <li><a href="#" onclick="showProducts('CPUs')">CPUs</a></li>
+    <li class="cart-icon" onclick="viewCart()">
+        <a href="payment.html" style="display: flex; align-items: center;">
+            <img src="img/cart-icon.png" alt="Cart" width="25px" style="margin-right: 5px;">
+            Cart (<span id="cartCount">0</span>)
+        </a>
+    </li>
+</ul>
+
+<div class="products-container" id="productsContainer">
+
+</div>
+<footer>
+    <div class="container">
+        <p>ULG Store &copy; 2024 | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+</footer>
+<script>
+    const cart = [];
+    let totalPoints = 0;
+
+    const products = {
+        Motherboards: [
+            { name: "ASUS TUF", image: "img/mz790.jpg", description1: "ASUS TUF Gaming Z790-Plus WiFi LGA 1700", stock: 2, price: 300.00, points: 30 },
+            { name: "Q670", image: "img/mQ670.jpg", description1: "Q670 8-Bay NAS Mini-ITX Motherboard LGA1700", stock: 2, price: 220.00, points: 22 },
+            { name: "Asus ROG", image: "img/mb650.webp", description1: "Asus ROG Strix B550-F Gaming WiFi II AMD AM4", stock: 3, price: 140.00, points: 14 },
+        ],
+        Processors: [
+            { name: "INLAND AMD", image: "img/pinland.webp", description1: "INLAND AMD Ryzen 5 4500 6-Core", stock: 10, price: 180.00, points: 18 },
+            { name: "AMD Ryzen", image: "img/p5600x6.webp", description1: "AMD Ryzen 5 5600X 6-core", stock: 8, price: 240.00, points: 24 },
+            { name: "Intel Core", image: "img/p5600x6.webp", description1: "Intel Core i9-12900K 16 Cores", stock: 10, price: 250.00, points: 25 },
+        ],
+        CPUs: [
+            { name: "UGREEN NASync", image: "img/cdxp2800.jpg", description1: " UGREEN NASync DXP2800", stock: 15, price: 400.00, points: 40 },
+            { name: "GMKtec Mini", image: "img/c11pro.jpg", description1: "GMKtec Mini PC, Intel Alder Lake", stock: 4, price: 150.00, points: 15 },
+            { name: "GMKtec Desktop", image: "img/c11pro.jpg", description1: "GMKtec Desktop Mini PC", stock: 5, price: 4000000.00, points: 90 },
+        ],
+    };
+
+    function showProducts(category) {
+        const productsContainer = document.getElementById("productsContainer");
+        productsContainer.innerHTML = "";
+
+        products[category].forEach((productData, index) => {
+            const productElement = document.createElement("div");
+            productElement.classList.add("product");
+
+            const productHtml = `
+                <img src='${productData.image}' alt='${productData.name}' width='250px'>
+                <div class='desc'>
+                    <div class="productName">${productData.name}</div>
+                    <div>${productData.description1}</div>
+                    <div>Price: $${productData.price}</div>
+                    <div>Points: ${productData.points}</div>
+                </div>
+                <div>
+                    <button onclick="addToCart('${category}', ${index})">Add to Cart</button>
+                </div>
+            `;
+
+            productElement.innerHTML = productHtml;
+            productsContainer.appendChild(productElement);
+        });
+    }
+
+    function addToCart(category, index) {
+        const product = products[category][index];
+        if (product.stock > 0) {
+            cart.push(product);
+            product.stock -= 1;
+            totalPoints += product.points;
+
+            updateCartCount();
+
+            if (cart.length > 1) {
+                alert(`${product.name} added to cart. You earned ${product.points} points.\nYou have ${cart.length} items in your cart now.`);
+            } else {
+                alert(`${product.name} added to cart. You earned ${product.points} points.`);
+            }
+
+            askForBundling();
+        } else {
+            alert("This product is out of stock.");
+        }
+    }
+
+    function updateCartCount() {
+        document.getElementById("cartCount").innerText = cart.length;
+    }
+
+    function askForBundling() {
+        const confirmationButton = document.createElement("button");
+        confirmationButton.textContent = "Do you want to bundle your items?";
+        confirmationButton.className = "confirmation-button";
+        confirmationButton.onclick = () => {
+            alert("Your items have been bundled successfully!");
+            confirmationButton.remove();
+        };
+        document.body.appendChild(confirmationButton);
+    }
+
+    function viewCart() {
+        if (cart.length === 0) {
+            alert("Your cart is empty.");
+            return;
+        }
+
+        let cartDetails = "Cart Contents:\n\n";
+        let totalCost = 0;
+
+        cart.forEach((item, index) => {
+            cartDetails += `${index + 1}. ${item.name} - $${item.price}\n`;
+            totalCost += item.price;
+        });
+
+        cartDetails += `\nTotal Cost: $${totalCost.toFixed(2)}`;
+        cartDetails += `\nTotal Points Earned: ${totalPoints}`;
+
+        alert(cartDetails);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ULG Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #000000;
+        }
+
+        /* Header Styles */
+        .header-with-logo {
+            display: flex;
+            align-items: center;
+            padding: 7px;
+            background-color: #434953;
+            color: white;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50px;
+        }
+        h1 {
+        color: #000000;
+        align-items: center;
+        }
+        /* Contact Us Section */
+        .contact_us_section {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 50px auto;
+            max-width: 800px;
+        }
+
+        .contact_us_section h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .contact_us_section p {
+            font-size: 1rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .contact_us_section div {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact_us_section div p {
+            margin: 5px 0;
+            color: #444;
+        }
+
+        .contact_us_section div p a {
+            color: #17a5e9;
+            transition: color 0.3s;
+        }
+
+        .contact_us_section div p a:hover {
+            color: #145f8b;
+        }
+
+        .contact_us_section h3 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .contact_us_section form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact_us_section form label {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .contact_us_section form input,
+        .contact_us_section form textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact_us_section form input:focus,
+        .contact_us_section form textarea:focus {
+            border-color: #17a5e9;
+        }
+
+        .contact_us_section form textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .contact_us_section form button {
+            padding: 12px;
+            background: #17a5e9;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact_us_section form button:hover {
+            background: #145f8b;
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3b414d;
+            color: white;
+        }
+
+        footer a {
+            color: #f9f9f9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-with-logo">
+        <img src="img/Ulg-logo.jpeg" alt="ULG Logo" class="header-logo">
+        <h1>ULG Store - Contact Us</h1>
+    </header>
+
+    <main class="contact_us_section">
+        <div>
+            <h2>Contact Us</h2>
+            <p>Feel free to reach out to us for any queries or support.</p>
+            <div>
+                <p><strong>Address:</strong> 122 Second Street , wad-alhomos, jerusalem</p>
+                <p><strong>Phone:</strong> <a href="tel:+9720585539204">+972 0585539204</a></p>
+                <p><strong>Email:</strong> <a href="mailto:info@yourdomain.com">mobe45434@gmail.com</a></p>
+                <p align="center"><a href="https://discord.gg/TTGtbzds"><img border="10" title="this is link for discord" src="img/logodis.webp" width="20%"></a></p>
+            </div>
+            <h3>Send Us a Message</h3>
+            <form action="submit_contact_form" method="POST">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>ULG Store &copy; 2024 | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+</body>
+</html>
